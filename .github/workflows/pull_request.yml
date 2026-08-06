@@ -41,7 +41,7 @@ jobs:
 
   run-eslint:
     name: Run eslint suggestions
-    if: ${{ github.repository == 'jellyfin/jellyfin-web' }}
+    if: ${{ github.repository == 'netstream/netstream-web' }}
     runs-on: ubuntu-latest
     
     steps:

@@ -6,7 +6,7 @@ import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api';
 import screenfull from 'screenfull';
 
 import { AppFeature } from 'constants/appFeature';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 import { randomInt } from 'utils/number';
 
 import dialogHelper from '../dialogHelper/dialogHelper';

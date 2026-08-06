@@ -5,7 +5,7 @@ import { getPlaylistApi } from '@jellyfin/sdk/lib/utils/api/playlist-api';
 
 import { EventType } from 'constants/eventType';
 import { ItemAction } from 'constants/itemAction';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 import Events from 'utils/events';
 
 import { playbackManager } from './playback/playbackmanager';

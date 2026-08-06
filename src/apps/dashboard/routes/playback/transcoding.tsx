@@ -23,7 +23,7 @@ import { type ActionFunctionArgs, Form, useActionData, useNavigation, useSubmit 
 import { QUERY_KEY, useNamedConfiguration } from 'hooks/useNamedConfiguration';
 import type { EncodingOptions } from '@jellyfin/sdk/lib/generated-client/models/encoding-options';
 import { HardwareAccelerationType } from '@jellyfin/sdk/lib/generated-client/models/hardware-acceleration-type';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 import { getSystemApi } from '@jellyfin/sdk/lib/utils/api/system-api';
 import { queryClient } from 'utils/query/queryClient';
 import { ActionData } from 'types/actionData';
@@ -190,7 +190,7 @@ export const Component = () => {
                                 value={config.HardwareAccelerationType}
                                 onChange={onConfigChange}
                                 helperText={(
-                                    <Link href='https://jellyfin.org/docs/general/administration/hardware-acceleration' target='_blank'>
+                                    <Link href='https://netstream.org/docs/general/administration/hardware-acceleration' target='_blank'>
                                         {globalize.translate('LabelHardwareAccelerationTypeHelp')}
                                     </Link>
                                 )}
@@ -366,7 +366,7 @@ export const Component = () => {
                                                     }
                                                 />
                                                 <FormHelperText>
-                                                    <Link href='https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration/intel#configure-and-verify-lp-mode-on-linux' target='_blank'>
+                                                    <Link href='https://netstream.org/docs/general/post-install/transcoding/hardware-acceleration/intel#configure-and-verify-lp-mode-on-linux' target='_blank'>
                                                         {globalize.translate('IntelLowPowerEncHelp')}
                                                     </Link>
                                                 </FormHelperText>
@@ -648,7 +648,7 @@ export const Component = () => {
                                 onChange={onConfigChange}
                                 label={globalize.translate('LabelFallbackFontPath')}
                                 helperText={
-                                    <Link href='https://jellyfin.org/docs/general/administration/configuration#fonts' target='_blank'>
+                                    <Link href='https://netstream.org/docs/general/administration/configuration#fonts' target='_blank'>
                                         {globalize.translate('LabelFallbackFontPathHelp')}
                                     </Link>
                                 }

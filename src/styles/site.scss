@@ -1,3 +1,11 @@
+:root {
+    --ns-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ns-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ns-transition-fast: 150ms var(--ns-ease-out-expo);
+    --ns-transition-normal: 300ms var(--ns-ease-out-expo);
+    --ns-transition-slow: 500ms var(--ns-ease-out-expo);
+}
+
 @mixin fullpage {
     margin: 0;
     padding: 0;
@@ -5,40 +13,27 @@
 }
 
 @keyframes fadein {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
-
-.splashLogo {
-    animation: fadein 0.5s;
-    width: 30%;
-    height: 30%;
-    background-image: url(@jellyfin/ux-web/icon-transparent.png);
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-size: contain;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
 }
-
-@media screen
-    and (min-device-width: 992px) {
-    .splashLogo {
-        background-image: url(@jellyfin/ux-web/banner-light.png);
-    }
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }
 
 html {
     @include fullpage;
-
-    /* Set the default font for cases we don't load the brand font */
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.35;
 }
@@ -181,4 +176,109 @@ form {
 .margin-auto-y {
     margin-top: auto;
     margin-bottom: auto;
+}
+
+/* ===== Polished Global Enhancements ===== */
+
+/* Glass surface card effect */
+.card,
+.cardContent,
+.listItem,
+.detailImageContainer,
+.formDialogHeader,
+.actionSheet,
+.dialog,
+.toast,
+.paper-icon-button-light,
+.emby-button {
+    transition: transform var(--ns-transition-fast),
+                box-shadow var(--ns-transition-fast),
+                border-color var(--ns-transition-fast),
+                background var(--ns-transition-normal);
+}
+
+/* Card hover lift */
+.card:not(.card-nohover):hover,
+.listItem:not(.listItem-nohover):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+/* Smooth page transitions */
+.mainAnimatedPage {
+    animation: scaleIn 0.35s var(--ns-ease-out-expo);
+    contain: style size !important;
+}
+
+/* Shimmer skeleton loading */
+.skeleton {
+    background: linear-gradient(90deg,
+        rgba(255,255,255,0.04) 25%,
+        rgba(255,255,255,0.08) 50%,
+        rgba(255,255,255,0.04) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+    border-radius: 4px;
+}
+
+/* Button glow on hover */
+.emby-button:not(.paper-icon-button-light):hover {
+    box-shadow: 0 0 20px rgba(0,114,255,0.15);
+}
+
+/* Backdrop fade */
+.backdropContainer {
+    transition: opacity 0.6s var(--ns-ease-out-expo);
+}
+
+/* Smooth scroll behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Focus rings for accessibility */
+:focus-visible {
+    outline: 2px solid var(--ns-brand-start, #00c6ff) !important;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Image lazy-load reveal */
+img[lazy="loaded"] {
+    animation: fadein 0.4s var(--ns-ease-out-expo);
+}
+
+/* Dialog enter animation */
+.dialog,
+.actionSheet {
+    animation: fadeUp 0.3s var(--ns-ease-spring);
+}
+
+/* Navigation drawer polish */
+.drawerContent {
+    padding-bottom: 4em;
+}
+
+/* Now playing bar polish */
+.nowPlayingBar {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(10,10,20,0.75);
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Video player overlay polish */
+.videoOsdBottom {
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Toast notification polish */
+.toast {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
 }

@@ -8,7 +8,7 @@ import toast from 'components/toast/toast';
 import { EventType } from 'constants/eventType';
 import { PluginType } from 'constants/pluginType';
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 import { currentSettings as userSettings } from 'scripts/settings/userSettings';
 import dom from 'utils/dom';
 import Events from 'utils/events';

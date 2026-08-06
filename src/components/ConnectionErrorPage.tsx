@@ -7,7 +7,7 @@ import toast from 'components/toast/toast';
 import { AppFeature } from 'constants/appFeature';
 import LinkButton from 'elements/emby-button/LinkButton';
 import globalize from 'lib/globalize';
-import { ConnectionState, ServerConnections } from 'lib/jellyfin-apiclient';
+import { ConnectionState, ServerConnections } from 'lib/netstream-apiclient';
 
 interface ConnectionErrorPageProps {
     state: ConnectionState
@@ -46,7 +46,7 @@ const ConnectionErrorPage: FC<ConnectionErrorPageProps> = ({
                 setTitle(globalize.translate('HeaderUpdateRequired'));
                 setHtmlMessage(globalize.translate(
                     'ServerUpdateNeeded',
-                    '<a href="https://jellyfin.org/downloads/server/">jellyfin.org/downloads/server</a>'
+                    '<a href="https://netstream.org/downloads/server/">netstream.org/downloads/server</a>'
                 ));
                 setMessage(undefined);
                 return;

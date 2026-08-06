@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>jellyfin/.github//renovate-presets/nodejs",
+    "github>netstream/.github//renovate-presets/nodejs",
     ":dependencyDashboard"
   ],
   "lockFileMaintenance": {
@@ -9,7 +9,7 @@
   },
   "packageRules": [
     {
-      "matchPackageNames": [ "@jellyfin/sdk" ],
+      "matchPackageNames": [ "@netstream/sdk" ],
       "followTag": "unstable",
       "minimumReleaseAge": null,
       "prPriority": 5,

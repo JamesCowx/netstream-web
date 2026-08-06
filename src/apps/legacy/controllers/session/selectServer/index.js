@@ -19,7 +19,7 @@ import 'elements/emby-button/emby-button';
 import Dashboard from 'utils/dashboard';
 import alert from 'components/alert';
 import { getDefaultBackgroundClass } from 'components/cardbuilder/utils/builder';
-import { ConnectionState, ServerConnections } from 'lib/jellyfin-apiclient';
+import { ConnectionState, ServerConnections } from 'lib/netstream-apiclient';
 
 const enableFocusTransform = !browser.slow && !browser.edge;
 
@@ -124,8 +124,8 @@ export default function (view, params) {
 
                 case ConnectionState.ServerUpdateNeeded:
                     alertTextWithOptions({
-                        text: globalize.translate('core#ServerUpdateNeeded', 'https://github.com/jellyfin/jellyfin'),
-                        html: globalize.translate('core#ServerUpdateNeeded', '<a href="https://github.com/jellyfin/jellyfin">https://github.com/jellyfin/jellyfin</a>')
+                        text: globalize.translate('core#ServerUpdateNeeded', 'https://github.com/netstream/netstream'),
+                        html: globalize.translate('core#ServerUpdateNeeded', '<a href="https://github.com/netstream/netstream">https://github.com/netstream/netstream</a>')
                     });
                     break;
 

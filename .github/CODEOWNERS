@@ -1,5 +1,5 @@
-*               @jellyfin/web
+*               @netstream/web
 # Joshua must review all changes to bump_version
 bump_version    @joshuaboniface
 # Core must approve all changes within the repo config
-.github/        @jellyfin/core
+.github/        @netstream/core

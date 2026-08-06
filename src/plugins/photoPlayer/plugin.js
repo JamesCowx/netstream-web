@@ -1,5 +1,5 @@
 import { PluginType } from 'constants/pluginType';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 import screenSaverManager from 'scripts/screensavermanager';
 import * as userSettings from 'scripts/settings/userSettings';
 

@@ -45,7 +45,7 @@ $snackbarContent-color: rgba(255, 255, 255, 0.87) !default;
 // Defaults to $primary-main so all existing themes are unaffected.
 $secondary-main: $primary-main !default;
 $secondary-contrastText: $primary-contrastText !default;
-// Background for legacy Jellyfin surface elements (paperList, visualCardBox, etc.).
+// Background for legacy NetStream surface elements (paperList, visualCardBox, etc.).
 // Kept separate from $background-paper so themes can use a translucent overlay here
 // while $background-paper stays solid for MUI components (menus, dropdowns).
 $surface-overlay: $background-paper !default;

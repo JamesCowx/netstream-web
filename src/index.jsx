@@ -5,7 +5,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 
 // NOTE: We need to import this first to initialize the connection
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 
 import { appHost } from './components/apphost';
 import autoFocuser from './components/autoFocuser';
@@ -200,8 +200,10 @@ function registerServiceWorker() {
 
 async function renderApp() {
     const container = document.getElementById('reactRoot');
-    // Remove the splash logo
-    container.innerHTML = '';
+    // Hide the polished splash screen
+    if (window.__hideSplash) {
+        window.__hideSplash();
+    }
 
     loading.show();
 

@@ -22,7 +22,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import datetime from 'scripts/datetime';
 import globalize from 'lib/globalize';
 
-import { type JellyfinApiContext, useApi } from './useApi';
+import { type NetStreamApiContext, useApi } from './useApi';
 import { getAlphaPickerQuery, getFieldsQuery, getFiltersQuery, getLimitQuery } from 'utils/items';
 import { getProgramSections, getSuggestionSections } from 'utils/sections';
 
@@ -34,7 +34,7 @@ import type { ItemDtoQueryResult } from 'types/base/models/item-dto-query-result
 import type { ItemDto } from 'types/base/models/item-dto';
 
 const fetchGetItems = async (
-    currentApi: JellyfinApiContext,
+    currentApi: NetStreamApiContext,
     parametersOptions: LibraryApiGetItemsRequest,
     options?: AxiosRequestConfig
 ) => {
@@ -74,7 +74,7 @@ export const useGetItems = (parametersOptions: LibraryApiGetItemsRequest) => {
 };
 
 const fetchGetGenres = async (
-    currentApi: JellyfinApiContext,
+    currentApi: NetStreamApiContext,
     itemType: BaseItemKind[],
     parentId: ParentId,
     options?: AxiosRequestConfig
@@ -109,7 +109,7 @@ export const useGetGenres = (itemType: BaseItemKind[], parentId: ParentId) => {
 };
 
 const fetchGetStudios = async (
-    currentApi: JellyfinApiContext,
+    currentApi: NetStreamApiContext,
     parentId: ParentId,
     itemType: BaseItemKind[],
     options?: AxiosRequestConfig
@@ -148,7 +148,7 @@ export const useGetStudios = (parentId: ParentId, itemType: BaseItemKind[]) => {
 };
 
 const fetchGetQueryFiltersLegacy = async (
-    currentApi: JellyfinApiContext,
+    currentApi: NetStreamApiContext,
     parentId: ParentId,
     itemType: BaseItemKind[],
     options?: AxiosRequestConfig
@@ -170,7 +170,7 @@ const fetchGetQueryFiltersLegacy = async (
 };
 
 const fetchGetQueryFilters = async (
-    currentApi: JellyfinApiContext,
+    currentApi: NetStreamApiContext,
     parentId: ParentId,
     itemType: BaseItemKind[],
     options?: AxiosRequestConfig
@@ -224,7 +224,7 @@ export const useGetQueryFilters = (
 };
 
 const fetchGetItemsViewByType = async (
-    currentApi: JellyfinApiContext,
+    currentApi: NetStreamApiContext,
     viewType: LibraryTab | undefined,
     parentId: ParentId,
     itemType: BaseItemKind[],
@@ -454,7 +454,7 @@ export const useGetItemsViewByType = (
 };
 
 const fetchPlaylistsMoveItem = async (
-    currentApi: JellyfinApiContext,
+    currentApi: NetStreamApiContext,
     requestParameters: PlaylistApiMoveItemRequest
 ) => {
     const { api, user } = currentApi;
@@ -523,7 +523,7 @@ function groupsUpcomingEpisodes(items: ItemDto[]) {
 }
 
 const fetchGetGroupsUpcomingEpisodes = async (
-    currentApi: JellyfinApiContext,
+    currentApi: NetStreamApiContext,
     parentId: ParentId,
     options?: AxiosRequestConfig
 ) => {
@@ -568,7 +568,7 @@ interface ToggleFavoriteMutationProp {
 }
 
 const fetchUpdateFavoriteStatus = async (
-    currentApi: JellyfinApiContext,
+    currentApi: NetStreamApiContext,
     itemId: string,
     isFavorite: boolean
 ) => {
@@ -604,7 +604,7 @@ interface TogglePlayedMutationProp {
 }
 
 const fetchUpdatePlayedState = async (
-    currentApi: JellyfinApiContext,
+    currentApi: NetStreamApiContext,
     itemId: string,
     isPlayed: boolean
 ) => {
@@ -689,7 +689,7 @@ function groupsTimers(timers: ItemDto[], indexByDate?: boolean) {
 }
 
 const fetchGetTimers = async (
-    currentApi: JellyfinApiContext,
+    currentApi: NetStreamApiContext,
     indexByDate?: boolean,
     options?: AxiosRequestConfig
 ) => {
@@ -721,7 +721,7 @@ export const useGetTimers = (isUpcomingRecordingsEnabled: boolean, indexByDate?:
 };
 
 const fetchGetSectionItems = async (
-    currentApi: JellyfinApiContext,
+    currentApi: NetStreamApiContext,
     parentId: ParentId,
     section: Section,
     options?: AxiosRequestConfig
@@ -911,7 +911,7 @@ type SectionWithItems = {
 };
 
 const getSectionsWithItems = async (
-    currentApi: JellyfinApiContext,
+    currentApi: NetStreamApiContext,
     parentId: ParentId,
     sections: Section[],
     sectionType?: SectionType[],

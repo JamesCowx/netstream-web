@@ -144,17 +144,17 @@ export default tseslint.config(
                 {
                     paths: [
                         {
-                            name: '@jellyfin/sdk/lib/generated-client',
+                            name: '@netstream/sdk/lib/generated-client',
                             message: 'Use direct file imports for tree-shaking',
                             allowTypeImports: true
                         },
                         {
-                            name: '@jellyfin/sdk/lib/generated-client/api',
+                            name: '@netstream/sdk/lib/generated-client/api',
                             message: 'Use direct file imports for tree-shaking',
                             allowTypeImports: true
                         },
                         {
-                            name: '@jellyfin/sdk/lib/generated-client/models',
+                            name: '@netstream/sdk/lib/generated-client/models',
                             message: 'Use direct file imports for tree-shaking',
                             allowTypeImports: true
                         },
@@ -216,7 +216,7 @@ export default tseslint.config(
                 // Dependency globals
                 '$': false,
                 'jQuery': false,
-                // Jellyfin globals
+                // NetStream globals
                 'ApiClient': true,
                 'Events': true,
                 'chrome': true,

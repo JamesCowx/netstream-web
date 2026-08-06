@@ -1,8 +1,8 @@
 import { playbackManager } from '../playback/playbackmanager';
 import Events from '../../utils/events.ts';
 import globalize from '../../lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
-import { getItems } from '../../utils/jellyfin-apiclient/getItems.ts';
+import { ServerConnections } from 'lib/netstream-apiclient';
+import { getItems } from '../../utils/netstream-apiclient/getItems.ts';
 import { OutboundWebSocketMessageType } from '@jellyfin/sdk/lib/websocket';
 
 import NotificationIcon from './notificationicon.png';

@@ -3,16 +3,16 @@ import type { UserDto } from '@jellyfin/sdk/lib/generated-client';
 import type { ApiClient, Event } from 'jellyfin-apiclient';
 import React, { type FC, type PropsWithChildren, createContext, useContext, useEffect, useMemo, useState } from 'react';
 
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 import events from 'utils/events';
 
-export interface JellyfinApiContext {
+export interface NetStreamApiContext {
     __legacyApiClient__?: ApiClient
     api?: Api
     user?: UserDto
 }
 
-export const ApiContext = createContext<JellyfinApiContext>({});
+export const ApiContext = createContext<NetStreamApiContext>({});
 export const useApi = () => useContext(ApiContext);
 
 export const ApiProvider: FC<PropsWithChildren<unknown>> = ({ children }) => {

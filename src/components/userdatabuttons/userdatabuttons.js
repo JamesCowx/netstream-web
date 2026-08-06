@@ -1,5 +1,5 @@
 import globalize from '../../lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 import dom from '../../utils/dom';
 import itemHelper from '../itemHelper';
 

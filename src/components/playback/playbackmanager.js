@@ -20,8 +20,8 @@ import loading from '../loading/loading';
 import { appHost } from '../apphost';
 import alert from '../alert';
 import { includesAny } from '../../utils/container.ts';
-import { getItems } from '../../utils/jellyfin-apiclient/getItems.ts';
-import { getItemBackdropImageUrl } from '../../utils/jellyfin-apiclient/backdropImage';
+import { getItems } from '../../utils/netstream-apiclient/getItems.ts';
+import { getItemBackdropImageUrl } from '../../utils/netstream-apiclient/backdropImage';
 
 import { PlayerEvent } from 'apps/legacy/features/playback/constants/playerEvent';
 import { bindMediaSegmentManager } from 'apps/legacy/features/playback/utils/mediaSegmentManager';
@@ -29,7 +29,7 @@ import { bindMediaSessionSubscriber } from 'apps/legacy/features/playback/utils/
 import { AppFeature } from 'constants/appFeature';
 import { PluginType } from 'constants/pluginType';
 import { TICKS_PER_SECOND } from 'constants/time';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 import { OutboundWebSocketMessageType } from '@jellyfin/sdk/lib/websocket';
 import { MediaError } from 'types/mediaError';
 import { getMediaError } from 'utils/mediaError';
@@ -3743,7 +3743,7 @@ export class PlaybackManager {
 
         if (appHost.supports(AppFeature.RemoteControl)) {
             // Defer setup past module evaluation to avoid the circular dependency:
-            // playbackmanager → lib/jellyfin-apiclient → ServerConnections → utils/dashboard → backdrop → playbackmanager
+            // playbackmanager → lib/netstream-apiclient → ServerConnections → utils/dashboard → backdrop → playbackmanager
             queueMicrotask(() => {
                 let _unsubscribeRemoteControl;
                 Events.on(ServerConnections, 'localusersignedin', () => {

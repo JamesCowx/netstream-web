@@ -16,7 +16,7 @@ import RefreshIcon from '@mui/icons-material/Refresh';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ListItemText from '@mui/material/ListItemText';
 import imageeditor from 'components/imageeditor/imageeditor';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 import InputDialog from 'components/InputDialog';
 import { useRenameVirtualFolder } from '../api/useRenameVirtualFolder';
 import RefreshDialog from 'components/refreshdialog/refreshdialog';

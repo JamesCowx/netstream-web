@@ -8,7 +8,7 @@ import Page from 'components/Page';
 import Button from 'elements/emby-button/Button';
 import Input from 'elements/emby-input/Input';
 import globalize from 'lib/globalize';
-import ServerConnections from 'lib/jellyfin-apiclient/ServerConnections';
+import ServerConnections from 'lib/netstream-apiclient/ServerConnections';
 import { getAuthenticationApi } from 'utils/sdk/authentication-api';
 
 export const ForgotPasswordPage = () => {

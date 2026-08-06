@@ -9,20 +9,44 @@
     <meta http-equiv="X-UA-Compatibility" content="IE=Edge">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Jellyfin">
+    <meta name="application-name" content="NetStream">
     <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="referrer" content="no-referrer">
 
-    <meta id="themeColor" name="theme-color" content="#202020">
+    <meta id="themeColor" name="theme-color" content="#0a0a0f">
 
+    <link rel="icon" type="image/svg+xml" href="../node_modules/@jellyfin/ux-web/favicons/favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="../node_modules/@jellyfin/ux-web/favicons/touchicon.png">
     <link rel="shortcut icon" href="../node_modules/@jellyfin/ux-web/favicons/favicon.ico">
     <meta name="msapplication-TileImage" content="../node_modules/@jellyfin/ux-web/favicons/touchicon144.png">
     <meta name="msapplication-TileColor" content="#333333">
 
-    <title>Jellyfin</title>
+    <title>NetStream</title>
 
     <style>
+        :root {
+            --ns-brand-start: #00c6ff;
+            --ns-brand-mid: #0072ff;
+            --ns-brand-end: #6c3ce0;
+            --ns-bg-deep: #0a0a0f;
+            --ns-bg-surface: #14141f;
+            --ns-glass-bg: rgba(20, 20, 40, 0.65);
+            --ns-glass-border: rgba(255, 255, 255, 0.08);
+            --ns-glow-soft: 0 0 30px rgba(0, 114, 255, 0.15);
+            --ns-glow-strong: 0 0 60px rgba(108, 60, 224, 0.25);
+            --ns-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ns-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,.12) transparent;
+        }
+        ::-webkit-scrollbar { width:6px; }
+        ::-webkit-scrollbar-track { background:transparent; }
+        ::-webkit-scrollbar-thumb { background:rgba(255,255,255,.12); border-radius:3px; }
+        ::-webkit-scrollbar-thumb:hover { background:rgba(255,255,255,.2); }
+
         .transparentDocument,
         .backgroundContainer-transparent:not(.withBackdrop) {
             background: none !important;
@@ -54,7 +78,184 @@
         }
 
         .preload {
-            background-color: #101010;
+            background: var(--ns-bg-deep);
+        }
+
+        /* === FUTURISTIC TECH SPLASH SCREEN === */
+        @keyframes particleFloat {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.2; }
+            100% { transform: translateY(-100vh) translateX(60px); opacity: 0; }
+        }
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 40px rgba(0,229,255,0.3), 0 0 80px rgba(0,144,255,0.15), 0 0 120px rgba(124,58,237,0.1); }
+            50% { box-shadow: 0 0 60px rgba(0,229,255,0.5), 0 0 100px rgba(0,144,255,0.25), 0 0 140px rgba(124,58,237,0.15); }
+        }
+        @keyframes flickerIn {
+            0%, 20% { opacity: 0; }
+            21%, 23% { opacity: 0.5; }
+            24%, 27% { opacity: 0; }
+            28%, 100% { opacity: 1; }
+        }
+        @keyframes textReveal {
+            from { opacity: 0; clip-path: inset(0 100% 0 0); }
+            to { opacity: 1; clip-path: inset(0 0 0 0); }
+        }
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -60; }
+        }
+        @keyframes orbitRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .splashScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #06060e;
+            opacity: 1;
+            transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1), visibility 0.8s;
+            overflow: hidden;
+        }
+        .splashScreen::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 45% 40%, rgba(0,229,255,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 55% 60%, rgba(124,58,237,0.06) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(0,144,255,0.04) 0%, transparent 70%);
+        }
+        .splashScreen::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0,229,255,0.3), rgba(124,58,237,0.3), transparent);
+            animation: scanline 3s linear infinite;
+            opacity: 0.4;
+        }
+        .splashScreen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splashParticles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .splashParticle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            animation: particleFloat 6s linear infinite;
+        }
+        .splashParticle:nth-child(1) { left: 15%; animation-delay: 0s; background: #00e5ff; }
+        .splashParticle:nth-child(2) { left: 25%; animation-delay: 1s; background: #0090ff; }
+        .splashParticle:nth-child(3) { left: 35%; animation-delay: 2s; background: #7c3aed; }
+        .splashParticle:nth-child(4) { left: 45%; animation-delay: 0.5s; background: #00e5ff; }
+        .splashParticle:nth-child(5) { left: 55%; animation-delay: 1.5s; background: #0090ff; }
+        .splashParticle:nth-child(6) { left: 65%; animation-delay: 2.5s; background: #7c3aed; }
+        .splashParticle:nth-child(7) { left: 75%; animation-delay: 0.8s; background: #00e5ff; }
+        .splashParticle:nth-child(8) { left: 85%; animation-delay: 1.8s; background: #0090ff; }
+        .splashParticle:nth-child(9) { left: 50%; animation-delay: 3s; background: #7c3aed; }
+        .splashParticle:nth-child(10) { left: 30%; animation-delay: 3.5s; background: #00e5ff; }
+        .splashParticle:nth-child(11) { left: 70%; animation-delay: 4s; background: #0090ff; }
+        .splashParticle:nth-child(12) { left: 90%; animation-delay: 2.2s; background: #7c3aed; }
+
+        .splashLogoWrap {
+            position: relative;
+            z-index: 1;
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+        .splashLogoSvg {
+            width: 160px;
+            height: 160px;
+            animation: flickerIn 0.8s ease-out;
+            filter: drop-shadow(0 0 40px rgba(0,229,255,0.4))
+                    drop-shadow(0 0 80px rgba(0,144,255,0.2))
+                    drop-shadow(0 0 120px rgba(124,58,237,0.15));
+        }
+
+        .splashBrandwrap {
+            position: relative;
+            z-index: 1;
+            margin-top: 24px;
+        }
+        .splashBrand {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-size: 32px;
+            letter-spacing: 3px;
+            font-weight: 800;
+            animation: textReveal 1s cubic-bezier(0.16,1,0.3,1) 0.4s both;
+        }
+        .splashBrand .net {
+            background: linear-gradient(135deg, #00e5ff, #0090ff, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .splashBrand .stream {
+            color: #7c3aed;
+            font-weight: 300;
+            margin-left: 2px;
+        }
+
+        .splashLoader {
+            position: relative;
+            z-index: 1;
+            width: 220px;
+            height: 2px;
+            margin-top: 32px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 1px;
+            overflow: hidden;
+        }
+        .splashLoader::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 30%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #00e5ff, #0090ff, #7c3aed);
+            border-radius: 1px;
+            animation: dashFlow 2s linear infinite;
+            filter: blur(1px);
+        }
+        .splashLoader::after {
+            content: '';
+            position: absolute;
+            right: -20%;
+            width: 25%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #00e5ff);
+            border-radius: 1px;
+            animation: dashFlow 2s linear 1s infinite;
+        }
+
+        .splashTagline {
+            position: relative;
+            z-index: 1;
+            margin-top: 16px;
+            color: rgba(255,255,255,0.2);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            animation: textReveal 1s cubic-bezier(0.16,1,0.3,1) 0.8s both;
         }
 
         .hide,
@@ -86,8 +287,75 @@
     </style>
 </head>
 <body dir="ltr">
-    <div id="reactRoot">
-        <div class="splashLogo"></div>
+    <div class="splashScreen" id="splashScreen">
+        <div class="splashParticles">
+            <div class="splashParticle"></div><div class="splashParticle"></div>
+            <div class="splashParticle"></div><div class="splashParticle"></div>
+            <div class="splashParticle"></div><div class="splashParticle"></div>
+            <div class="splashParticle"></div><div class="splashParticle"></div>
+            <div class="splashParticle"></div><div class="splashParticle"></div>
+            <div class="splashParticle"></div><div class="splashParticle"></div>
+        </div>
+        <div class="splashLogoWrap">
+            <div class="splashLogoSvg">
+                <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="sg1" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00e5ff"/><stop offset="50%" stop-color="#0090ff"/><stop offset="100%" stop-color="#7c3aed"/>
+                        </linearGradient>
+                        <linearGradient id="sg2" x1="0" y1="1" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#00e5ff"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Rings -->
+                    <g opacity="0.5">
+                        <ellipse cx="64" cy="52" rx="36" ry="24" stroke="url(#sg1)" stroke-width="1.2" fill="none" transform="rotate(-15,64,52)"/>
+                        <ellipse cx="64" cy="52" rx="22" ry="14" stroke="url(#sg2)" stroke-width="0.8" fill="none" transform="rotate(-15,64,52)" opacity="0.5"/>
+                    </g>
+                    <!-- N mark -->
+                    <line x1="48" y1="28" x2="48" y2="76" stroke="url(#sg1)" stroke-width="4" stroke-linecap="round">
+                        <animate attributeName="opacity" values="0;1" dur="0.5s" fill="freeze"/>
+                    </line>
+                    <line x1="48" y1="28" x2="80" y2="76" stroke="url(#sg1)" stroke-width="4" stroke-linecap="round">
+                        <animate attributeName="opacity" values="0;1" dur="0.5s" begin="0.15s" fill="freeze"/>
+                    </line>
+                    <line x1="80" y1="28" x2="80" y2="76" stroke="url(#sg1)" stroke-width="4" stroke-linecap="round">
+                        <animate attributeName="opacity" values="0;1" dur="0.5s" begin="0.3s" fill="freeze"/>
+                    </line>
+                    <!-- Nodes -->
+                    <circle cx="48" cy="28" r="4" fill="#00e5ff"><animate attributeName="r" values="0;4" dur="0.3s" begin="0.5s" fill="freeze" calcMode="spline" keySplines="0.34 1.56 0.64 1"/></circle>
+                    <circle cx="48" cy="76" r="4" fill="#7c3aed"><animate attributeName="r" values="0;4" dur="0.3s" begin="0.6s" fill="freeze" calcMode="spline" keySplines="0.34 1.56 0.64 1"/></circle>
+                    <circle cx="80" cy="28" r="3" fill="#0090ff"><animate attributeName="r" values="0;3" dur="0.3s" begin="0.7s" fill="freeze" calcMode="spline" keySplines="0.34 1.56 0.64 1"/></circle>
+                    <circle cx="80" cy="76" r="3" fill="#00e5ff"><animate attributeName="r" values="0;3" dur="0.3s" begin="0.8s" fill="freeze" calcMode="spline" keySplines="0.34 1.56 0.64 1"/></circle>
+                    <!-- Data particles -->
+                    <circle cx="64" cy="10" r="1.8" fill="#00e5ff"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" repeatCount="indefinite"/></circle>
+                    <circle cx="100" cy="40" r="1.5" fill="#7c3aed"><animate attributeName="opacity" values="0.2;0.7;0.2" dur="2.5s" repeatCount="indefinite"/></circle>
+                    <circle cx="88" cy="74" r="1.8" fill="#0090ff"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="1.8s" repeatCount="indefinite"/></circle>
+                    <circle cx="64" cy="90" r="1.5" fill="#00e5ff"><animate attributeName="opacity" values="0.2;0.7;0.2" dur="3s" repeatCount="indefinite"/></circle>
+                    <circle cx="28" cy="40" r="1.5" fill="#7c3aed"><animate attributeName="opacity" values="0.2;0.7;0.2" dur="2.2s" repeatCount="indefinite"/></circle>
+                    <circle cx="38" cy="74" r="1.8" fill="#0090ff"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="2.7s" repeatCount="indefinite"/></circle>
+                    <!-- Center accent -->
+                    <circle cx="64" cy="52" r="2" fill="#00e5ff" opacity="0.8"><animate attributeName="r" values="1;3;1" dur="3s" repeatCount="indefinite"/></circle>
+                </svg>
+            </div>
+        </div>
+        <div class="splashBrandwrap">
+            <div class="splashBrand">
+                <span class="net">Net</span><span class="stream">Stream</span>
+            </div>
+        </div>
+        <div class="splashLoader"></div>
+        <div class="splashTagline">The Free Software Media System</div>
     </div>
+    <div id="reactRoot"></div>
+    <script>
+        // Hide splash when React mounts
+        window.__hideSplash = function() {
+            var el = document.getElementById('splashScreen');
+            if (el) el.classList.add('hidden');
+        };
+        // Auto-hide after 8s as fallback
+        setTimeout(window.__hideSplash, 8000);
+    </script>
 </body>
 </html>

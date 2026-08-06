@@ -1,7 +1,7 @@
 import escapeHtml from 'escape-html';
 
 import { ItemAction } from 'constants/itemAction';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 import { OutboundWebSocketMessageType } from '@jellyfin/sdk/lib/websocket';
 
 import inputManager from '../../scripts/inputManager';

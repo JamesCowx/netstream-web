@@ -1,12 +1,14 @@
 {
-    "name": "Jellyfin",
+    "name": "NetStream",
     "description": "The Free Software Media System",
     "lang": "en-US",
-    "short_name": "Jellyfin",
+    "short_name": "NetStream",
     "start_url": "index.html#/home",
-    "theme_color": "#101010",
-    "background_color": "#101010",
+    "theme_color": "#0a0a0f",
+    "background_color": "#0a0a0f",
     "display": "standalone",
+    "orientation": "any",
+    "categories": ["entertainment", "utilities"],
     "icons": [
         {
             "sizes": "72x72",
@@ -27,6 +29,11 @@
             "sizes": "512x512",
             "src": "favicons/touchicon512.png",
             "type": "image/png"
+        },
+        {
+            "sizes": "any",
+            "src": "favicons/favicon.svg",
+            "type": "image/svg+xml"
         }
     ]
 }

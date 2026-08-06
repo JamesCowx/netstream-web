@@ -10,7 +10,7 @@ import browser from '../../scripts/browser';
 import dom from '../../utils/dom';
 import loading from '../../components/loading/loading';
 import focusManager from '../../components/focusManager';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 import { OutboundWebSocketMessageType } from '@jellyfin/sdk/lib/websocket';
 
 const ItemsContainerPrototype = Object.create(HTMLDivElement.prototype);

@@ -4,7 +4,7 @@ import { getLyricApi } from '@jellyfin/sdk/lib/utils/api/lyric-api';
 import dialogHelper from '../dialogHelper/dialogHelper';
 import layoutManager from '../layoutManager';
 import globalize from 'lib/globalize';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 import loading from '../loading/loading';
 import focusManager from '../focusManager';
 import dom from '../../utils/dom';

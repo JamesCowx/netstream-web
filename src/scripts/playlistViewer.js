@@ -1,7 +1,7 @@
 import { getPlaylistApi } from '@jellyfin/sdk/lib/utils/api/playlist-api';
 
 import listView from 'components/listview/listview';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 
 function getFetchPlaylistItemsFn(apiClient, itemId) {
     return function () {

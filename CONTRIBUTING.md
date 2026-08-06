@@ -1,17 +1,17 @@
-# Contributing to Jellyfin Web
+# Contributing to NetStream Web
 
 Thanks for taking the time to contribute! :purple_heart:
-Jellyfin is an entirely volunteer-driven project, so without contributors like you it could not exist!
+NetStream is an entirely volunteer-driven project, so without contributors like you it could not exist!
 
 Below are some general guidelines and information about this project.
-If you have any questions, please join one of our [development chat rooms](https://jellyfin.org/contact) to discuss them!
+If you have any questions, please join one of our [development chat rooms](https://netstream.org/contact) to discuss them!
 
 ## Contributor Guidelines
 
 ### New Code
 
 * New files **MUST** be written in TypeScript.
-* API interactions **MUST** be made using the Jellyfin TypeScript SDK.
+* API interactions **MUST** be made using the NetStream TypeScript SDK.
 * New app pages **MUST** be written using React components using `src/components/Page.tsx` as the base component.
 * **SHOULD** be covered by unit tests when possible (legacy component/view code is deemed untestable).
 * **SHOULD** avoid whitespace only changes in unchanged sections of code.
@@ -21,15 +21,15 @@ If you have any questions, please join one of our [development chat rooms](https
 
 ### Localization
 
-* Translation changes or additions **MUST** be made via the [Jellyfin Weblate instance](https://translate.jellyfin.org/) except for the source language (`en-us`).
+* Translation changes or additions **MUST** be made via the [NetStream Weblate instance](https://translate.netstream.org/) except for the source language (`en-us`).
 * Existing translation keys **SHOULD NOT** be renamed without a significant reason. Weblate cannot track key name changes so a key name change requires retranslation in ALL languages.
 
 ### Pull Requests
 
-* **MUST** follow [project guidelines](https://jellyfin.org/docs/general/contributing/development#pull-request-guidelines).
+* **MUST** follow [project guidelines](https://netstream.org/docs/general/contributing/development#pull-request-guidelines).
   * **SHOULD NOT** use "Conventional Commits" for titles or commit messages.
   * **SHOULD NOT** rebase once reviews are in progress.
-* **MUST** follow the [LLM development policy](https://jellyfin.org/docs/general/contributing/llm-policies).
+* **MUST** follow the [LLM development policy](https://netstream.org/docs/general/contributing/llm-policies).
 * **MUST** test that the change works as expected before marking a PR as ready for review.
 * **MUST** fully complete the PR template. Failing to do so will result in the PR being closed as invalid without review.
 * **SHOULD** represent a singular focus (i.e. a PR to fix a bug should not include unrelated refactoring).
@@ -47,9 +47,9 @@ You may be asked to update your Pull Request to target a release branch as part 
 
 ### Tech Stack
 
-* [Bulletproof React based structure](https://forum.jellyfin.org/t-proposed-update-to-the-structure-of-jellyfin-web) ([official reference](https://github.com/alan2207/bulletproof-react/blob/master/README.md)) &mdash; General file structure
+* [Bulletproof React based structure](https://forum.netstream.org/t-proposed-update-to-the-structure-of-netstream-web) ([official reference](https://github.com/alan2207/bulletproof-react/blob/master/README.md)) &mdash; General file structure
 * [TypeScript](https://www.typescriptlang.org/docs/handbook/intro.html) &mdash; Programming language
-* [Jellyfin TypeScript SDK](https://typescript-sdk.jellyfin.org/) &mdash; Jellyfin API library
+* [NetStream TypeScript SDK](https://typescript-sdk.netstream.org/) &mdash; NetStream API library
 * [React](https://react.dev/reference/react) &mdash; User Interface library
 * [React Router](https://reactrouter.com/) &mdash; Routing library
 * [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/overview) &mdash; State management library for server data
@@ -64,7 +64,7 @@ You may be asked to update your Pull Request to target a release branch as part 
 | [Emby WebComponents](./src/elements) | MUI components (Dashboard + Modern apps ONLY; Untested on TVs) |
 | [App Router](./src/components/router/appRouter.js) | React Router |
 | [View Manager](./src/components/viewManager) | React Router |
-| [Jellyfin ApiClient](https://github.com/jellyfin-archive/jellyfin-apiclient-javascript) | Jellyfin TypeScript SDK |
+| [NetStream ApiClient](https://github.com/netstream-archive/netstream-apiclient-javascript) | NetStream TypeScript SDK |
 | [jQuery](https://api.jquery.com/) | None (use plain JavaScript/TypeScript) |
 
 #### Supported Browsers
@@ -97,7 +97,7 @@ The official list of supported browser versions can be found in the `browserlist
 ## Directory Structure
 
 > [!NOTE]
-> We are in the process of refactoring to a [new structure](https://forum.jellyfin.org/t-proposed-update-to-the-structure-of-jellyfin-web) based on [Bulletproof React](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md) architecture guidelines.
+> We are in the process of refactoring to a [new structure](https://forum.netstream.org/t-proposed-update-to-the-structure-of-netstream-web) based on [Bulletproof React](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md) architecture guidelines.
 > Most new code should be organized under the appropriate app directory unless it is common/shared.
 
 ```
@@ -115,7 +115,7 @@ The official list of supported browser versions can be found in the `browserlist
     ├── hooks                   # Custom React hooks
     ├── lib                     # Reusable libraries
     │   ├── globalize           # Custom localization library
-    │   ├── jellyfin-apiclient  # Supporting code for the deprecated apiclient package
+    │   ├── netstream-apiclient  # Supporting code for the deprecated apiclient package
     │   ├── legacy              # Polyfills for legacy browsers
     │   ├── navdrawer           # Navigation drawer library for classic layout
     │   └── scroller            # Content scrolling library

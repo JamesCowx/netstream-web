@@ -2,7 +2,7 @@ import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-ite
 
 import { AppFeature } from 'constants/appFeature';
 import { EventType } from 'constants/eventType';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 import Events from 'utils/events';
 
 import browser from '../../scripts/browser';

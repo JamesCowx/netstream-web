@@ -51,18 +51,18 @@ export function getDeviceIcon(info: DeviceInfoDto | SessionInfoDto) {
         case 'Kodi':
         case 'Kodi JellyCon':
             return BASE_DEVICE_IMAGE_URL + 'kodi.svg';
-        case 'Jellyfin Android':
+        case 'NetStream Android':
         case 'AndroidTV':
         case 'Android TV':
-        case 'Jellyfin Android TV':
-        case 'Jellyfin for Android':
-        case 'Jellyfin for Android TV':
+        case 'NetStream Android TV':
+        case 'NetStream for Android':
+        case 'NetStream for Android TV':
             return BASE_DEVICE_IMAGE_URL + 'android.svg';
-        case 'Jellyfin Mobile (iOS)':
-        case 'Jellyfin Mobile (iPadOS)':
-        case 'Jellyfin iOS':
-        case 'Jellyfin iPadOS':
-        case 'Jellyfin tvOS':
+        case 'NetStream Mobile (iOS)':
+        case 'NetStream Mobile (iPadOS)':
+        case 'NetStream iOS':
+        case 'NetStream iPadOS':
+        case 'NetStream tvOS':
         case 'Swiftfin iPadOS':
         case 'Swiftfin iOS':
         case 'Swiftfin tvOS':
@@ -72,16 +72,16 @@ export function getDeviceIcon(info: DeviceInfoDto | SessionInfoDto) {
             return BASE_DEVICE_IMAGE_URL + 'apple.svg';
         case 'Home Assistant':
             return BASE_DEVICE_IMAGE_URL + 'home-assistant.svg';
-        case 'Jellyfin for WebOS':
+        case 'NetStream for WebOS':
         case 'LG Smart TV':
             return BASE_DEVICE_IMAGE_URL + 'webos.svg';
-        case 'Jellyfin Roku':
+        case 'NetStream Roku':
             return BASE_DEVICE_IMAGE_URL + 'roku.svg';
-        case 'Jellyfin for Titan OS':
+        case 'NetStream for Titan OS':
             return BASE_DEVICE_IMAGE_URL + 'titanos.svg';
         case 'Finamp':
             return BASE_DEVICE_IMAGE_URL + 'finamp.svg';
-        case 'Jellyfin Web':
+        case 'NetStream Web':
             return getWebDeviceIcon((info as DeviceInfoDto).Name || (info as SessionInfoDto).DeviceName);
         default:
             if (info.Capabilities?.IconUrl) {

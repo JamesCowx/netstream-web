@@ -3,7 +3,7 @@ import escapeHtml from 'escape-html';
 import { AppFeature } from 'constants/appFeature';
 import { PluginType } from 'constants/pluginType';
 import { getUserQuery } from 'hooks/api/useUser';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 import { queryClient } from 'utils/query/queryClient';
 
 import browser from '../../scripts/browser';

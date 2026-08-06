@@ -5,7 +5,7 @@ import { RepeatMode } from '@jellyfin/sdk/lib/generated-client/models/repeat-mod
 
 import { playbackManager } from 'components/playback/playbackmanager';
 import { PluginType } from 'constants/pluginType';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 import Events from 'utils/events';
 
 function getActivePlayerId() {

@@ -1,5 +1,5 @@
 import { getItemQuery } from 'hooks/useItem';
-import { ServerConnections } from 'lib/jellyfin-apiclient';
+import { ServerConnections } from 'lib/netstream-apiclient';
 import { queryClient } from 'utils/query/queryClient';
 
 import { playbackManager } from './playbackmanager';

@@ -6,12 +6,12 @@ import { compareVersions } from '@jellyfin/sdk/lib/utils/versioning';
 
 import events from 'utils/events';
 import { ajax } from 'utils/fetch';
-import { createApiClient } from 'utils/jellyfin-apiclient/createApiClient';
+import { createApiClient } from 'utils/netstream-apiclient/createApiClient';
 import { equalsIgnoreCase } from 'utils/string';
 
 import { ConnectionMode } from './connectionMode';
 import { ConnectionState } from './connectionState';
-import { toApi } from 'utils/jellyfin-apiclient/compat';
+import { toApi } from 'utils/netstream-apiclient/compat';
 import { safeDecodeURIComponent } from 'utils/url';
 
 const DEFAULT_CONNECTION_TIMEOUT = 20000;

@@ -572,9 +572,9 @@ const scrollerFactory = function (frame, options) {
      * @return {Int}
      */
     function normalizeWheelDelta(event) {
-        // JELLYFIN MOD: Only use deltaX for horizontal scroll and remove IE8 support
+        // NETSTREAM MOD: Only use deltaX for horizontal scroll and remove IE8 support
         scrolling.curDelta = o.horizontal ? event.deltaX : event.deltaY;
-        // END JELLYFIN MOD
+        // END NETSTREAM MOD
 
         if (transform) {
             scrolling.curDelta /= event.deltaMode === 1 ? 3 : 100;

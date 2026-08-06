@@ -39,7 +39,7 @@ jobs:
 
   deploy:
     name: Deploy 🚀
-    if: ${{ github.repository == 'jellyfin/jellyfin-web' }}
+    if: ${{ github.repository == 'netstream/netstream-web' }}
     uses: ./.github/workflows/__deploy.yml
     needs:
       - main
